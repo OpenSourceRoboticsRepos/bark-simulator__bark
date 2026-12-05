@@ -1,0 +1,10 @@
+# Installed as /etc/bazel.bazelrc by the replication Dockerfile.
+build --jobs=8 --local_ram_resources=16384 --local_cpu_resources=8
+build --action_env=PYTHON_BIN_PATH=/usr/bin/python3.7
+build --repo_env=PYTHON_BIN_PATH=/usr/bin/python3.7
+build --python_path=/usr/bin/python3.7
+test --test_output=errors --local_test_jobs=4
+common --distdir=/opt/distdir
+# upstream .bazelrc has `test --action_env=GTEST_COLOR=1`; set it for build too so that
+# `bazel build/run` and `bazel test` share one action cache (otherwise everything recompiles).
+build --action_env=GTEST_COLOR=1
