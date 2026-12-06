@@ -4,23 +4,23 @@ year: 2020
 repo: bark-simulator__bark
 url: https://github.com/bark-simulator/bark
 commit: bc4d92c
-paper: BARK: Open Behavior Benchmarking in Multi-Agent Environments
+paper: "BARK: Open Behavior Benchmarking in Multi-Agent Environments"
 languages: C++, Python (Bazel)
 ros: none
-upstream_docker: Dockerfile broken (tools/Dockerfile: Bazel apt repo key no longer valid, NO_PUBKEY 3D5919B448457EE0); prebuilt CI image barksim/bark:latest still pullable (Bazel 4.1.0, Py 3.7)
+upstream_docker: "Dockerfile broken (tools/Dockerfile: Bazel apt repo key no longer valid, NO_PUBKEY 3D5919B448457EE0); prebuilt CI image barksim/bark:latest still pullable (Bazel 4.1.0, Py 3.7)"
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/BUILD, docker/demo_benchmark.py, docker/run_demo.sh, docker/run_tests.sh, docker/bazel.bazelrc, docker/requirements.docker.txt
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (benchmark-database repo scenario-set params + OpenDRIVE map, fetched by Bazel; scenarios serialized at run time)
 demo: bazel test subset (geometry + benchmark) and a behavior benchmark of 5 BARK behavior models on 2 highway-merging scenario sets (10 scenarios each) with goal/collision/drivable-area/step evaluators
 run_command: docker build --progress=plain -t osrr/bark-simulator__bark:demo . && docker run --rm --name osrr_bark osrr/bark-simulator__bark:demo
 result: success
-result_detail: bazel test //bark/... 62/62 pass (after protobuf pin); demo: 7/7 tests pass, 100 benchmark configs (5 behaviors x 2 sets x 10 scenarios) evaluated in 45 s, 0 exceptions; MOBIL/lane-change 10% collisions, 0% goal reached for all (merge task)
+result_detail: "bazel test //bark/... 62/62 pass (after protobuf pin); demo: 7/7 tests pass, 100 benchmark configs (5 behaviors x 2 sets x 10 scenarios) evaluated in 45 s, 0 exceptions; MOBIL/lane-change 10% collisions, 0% goal reached for all (merge task)"
 fixes: Bazel pinned to 4.1.0 binary (no .bazelversion, apt repo broken); boost 1.76 URL boostorg.jfrog.io dead -> tarball from archives.boost.io via --distdir; protobuf==3.20.3 for ray 0.8.5; build --action_env=GTEST_COLOR=1 to avoid full rebuild between bazel build and bazel test; released benchmark DB v2.0 unloadable (pickles reference old modules.* layout) -> scenario sets re-serialized from database1
 image_size: 3.32 GB
 build_minutes: 6 (cold Bazel build inside docker ~5 min with 8 jobs; first dev build incl. fetch ~15 min)
 work_minutes: 90
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
