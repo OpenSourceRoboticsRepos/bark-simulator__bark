@@ -67,3 +67,10 @@ docker run --rm osrr/bark-simulator__bark:demo bash docker/run_tests.sh # bazel 
   evaluators and prints per-behavior rates.
 - `docker/run_demo.sh`: default command (test subset + benchmark demo).
 - The upstream `tools/Dockerfile` is broken (Bazel apt repo key expired / latest Bazel).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/bark-simulator__bark:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/bark-simulator__bark:demo osrr/bark-simulator__bark:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
