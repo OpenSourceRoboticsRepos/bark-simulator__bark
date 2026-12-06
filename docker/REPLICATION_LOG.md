@@ -116,7 +116,8 @@ used the larger released databases and planners outside this repo.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2020/repos/bark-simulator__bark
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/bark-simulator__bark.git
+cd bark-simulator__bark
 docker build --progress=plain -t osrr/bark-simulator__bark:demo .
 docker run --rm --name osrr_bark osrr/bark-simulator__bark:demo
 # options: -e DEMO_NUM_SCENARIOS=20 -e DEMO_MAX_STEPS=200
